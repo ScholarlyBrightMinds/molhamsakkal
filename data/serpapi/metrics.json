@@ -1,22 +1,22 @@
 {
   "total_documents": 17,
-  "total_citations": 167,
-  "h_index": 7,
+  "total_citations": 171,
+  "h_index": 8,
   "author_id": "JO1OQj8AAAAJ",
   "source": "open_indexes",
-  "last_updated": "2026-11-23T15:44:13Z",
+  "last_updated": "2026-11-30T16:38:35Z",
   "sources": {
     "openalex": {
       "papers": 17,
-      "citations": 166
+      "citations": 170
     },
     "crossref": {
       "papers": 17,
-      "citations": 140
+      "citations": 141
     },
     "semantic_scholar": {
-      "papers": 0,
-      "citations": 0
+      "papers": 16,
+      "citations": 114
     },
     "carried_forward": 0,
     "excluded_non_papers": 0
