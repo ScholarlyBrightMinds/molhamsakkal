@@ -4,8 +4,17 @@
     "authors": "M Arafat, M Sakkal, R Beiram, et al",
     "venue": "Pharmaceuticals, 2024",
     "year": "2024",
-    "cited_by": 61,
+    "cited_by": 62,
     "link": "https://doi.org/10.3390/ph17030315",
+    "author_id": "JO1OQj8AAAAJ"
+  },
+  {
+    "title": "Targeting Cancer Through Thymoquinone: From Molecular Mechanisms to Clinical Prospects",
+    "authors": "N Al-Damook, M Sakkal, M Khair, et al",
+    "venue": "International Journal of Molecular Sciences, 2025",
+    "year": "2025",
+    "cited_by": 21,
+    "link": "https://doi.org/10.3390/ijms262211029",
     "author_id": "JO1OQj8AAAAJ"
   },
   {
@@ -24,15 +33,6 @@
     "year": "2024",
     "cited_by": 18,
     "link": "https://doi.org/10.3390/polym16050643",
-    "author_id": "JO1OQj8AAAAJ"
-  },
-  {
-    "title": "Targeting Cancer Through Thymoquinone: From Molecular Mechanisms to Clinical Prospects",
-    "authors": "N Al-Damook, M Sakkal, M Khair, et al",
-    "venue": "International Journal of Molecular Sciences, 2025",
-    "year": "2025",
-    "cited_by": 18,
-    "link": "https://doi.org/10.3390/ijms262211029",
     "author_id": "JO1OQj8AAAAJ"
   },
   {
@@ -81,21 +81,21 @@
     "author_id": "JO1OQj8AAAAJ"
   },
   {
+    "title": "Large language models in drug delivery: A review of the current landscape and future perspectives",
+    "authors": "M Sakkal, A Abou Hajal",
+    "venue": "Journal of Pharmaceutical Sciences, 2025",
+    "year": "2025",
+    "cited_by": 3,
+    "link": "https://doi.org/10.1016/j.xphs.2025.104147",
+    "author_id": "JO1OQj8AAAAJ"
+  },
+  {
     "title": "Spatially resolved airway niches: mapping epithelial–immune microenvironments in asthma",
     "authors": "M Sakkal, A S. Jarab, A Z. Al Meslamani",
     "venue": "Expert Review of Respiratory Medicine, 2025",
     "year": "2025",
     "cited_by": 3,
     "link": "https://doi.org/10.1080/17476348.2025.2582244",
-    "author_id": "JO1OQj8AAAAJ"
-  },
-  {
-    "title": "Large language models in drug delivery: A review of the current landscape and future perspectives",
-    "authors": "M Sakkal, A Abou Hajal",
-    "venue": "Journal of Pharmaceutical Sciences, 2025",
-    "year": "2025",
-    "cited_by": 2,
-    "link": "https://doi.org/10.1016/j.xphs.2025.104147",
     "author_id": "JO1OQj8AAAAJ"
   },
   {
