@@ -44,11 +44,15 @@ def load_papers():
 PAPERS = load_papers()
 BY_DOI = {p["doi"]: p for p in PAPERS}
 METRICS = json.loads((ROOT / "data/serpapi/metrics.json").read_text(encoding="utf-8"))
-CITES, HINDEX = METRICS["total_citations"], METRICS["h_index"]
+CITES = METRICS["total_citations"]
 UPDATED = datetime.fromisoformat(METRICS["last_updated"].replace("Z", "+00:00"))
 UPDATED_TXT = f"{UPDATED.day} {UPDATED:%B %Y}"
 FIRST, COFIRST = (sum(p["role"] == r for p in PAPERS) for r in ("first", "co-first"))
 LEAD = FIRST + COFIRST
+SCHOLAR = SITE["scholar"]
+SCHOLAR_DAY = datetime.fromisoformat(SCHOLAR["read"])
+SCHOLAR_TXT = f"Google Scholar, {SCHOLAR_DAY.day} {SCHOLAR_DAY:%B %Y}"
+CV = json.loads((ROOT / "content/cv.json").read_text(encoding="utf-8"))
 
 ERK5, TABLET, SURVEY, PLOS = "10.3390/molecules30214181", "10.3390/ph17030271", "10.1007/s00520-026-10389-4", "10.1371/journal.pone.0350628"
 CCBY = '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>'
@@ -203,6 +207,28 @@ def q_survey():
 </article>'''
 
 
+def stats(link=True):
+    """The four numbers. Publications are counted from the paper list, the citation numbers come from Google Scholar."""
+    def tile(n, label, href):
+        inner = f"<strong>{n}</strong> <span>{label}</span>"
+        return f'<li><a href="{E(href)}">{inner}</a></li>' if href else f"<li>{inner}</li>"
+    pubs = "publications.html" if link else None
+    return f'''<div class="stats"><ul>{tile(len(PAPERS), "Publications", pubs)}{tile(LEAD, "First &amp; co-first author papers", pubs)}{tile(SCHOLAR["citations"], "Citations", LINKS["scholar"])}{tile(SCHOLAR["h_index"], "h-index", LINKS["scholar"])}</ul><p class="small">{SCHOLAR_TXT}</p></div>'''
+
+
+def cite_chart():
+    """Citations per year from Google Scholar, one bar per year."""
+    data = SCHOLAR["by_year"]
+    top, base, step = max(data.values()), 196, 440 / len(data)
+    out = []
+    for i, (year, n) in enumerate(data.items()):
+        x, h = step * (i + .5), 160 * n / top
+        k = min(4, h)
+        out.append(f'<path class="bar" style="--d:{i * 90}ms" d="M{x - 12:g} {base}v{-(h - k):.1f}q0 {-k:g} {k:g} {-k:g}h{24 - 2 * k:g}q{k:g} 0 {k:g} {k:g}v{h - k:.1f}z"/><text class="n" style="--d:{i * 90}ms" x="{x:g}" y="{base - h - 9:.1f}">{n}</text><text class="yr" x="{x:g}" y="{base + 25}">{year}</text>')
+    words = ", ".join(f"{n} in {y}" for y, n in data.items())
+    return f'''<figure class="cites"><svg viewBox="0 0 440 228" role="img" aria-label="Citations per year: {words}."><line x1="0" x2="440" y1="{base}" y2="{base}"/>{"".join(out)}</svg><figcaption>Citations per year. Google Scholar gives a year for {sum(data.values())} of the {SCHOLAR["citations"]} citations.</figcaption></figure>'''
+
+
 # ── shared page shell ─────────────────────────────────────────────────────
 NAV = [("research.html", "Research"), ("publications.html", "Publications"), ("questions.html", "Quiz"), ("about.html", "CV")]
 SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg>'
@@ -211,7 +237,7 @@ SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"
 def person():
     return {"@type": "Person", "@id": URL + "#person", "name": NAME, "alternateName": [SITE["full_name"], "Sakkal M", "Mohammad M. Sakkal"],
             "givenName": "Molham", "familyName": "Sakkal", "url": URL, "image": URL + "assets/img/molham-photo.jpg", "email": "mailto:" + EMAIL,
-            "jobTitle": "Research and Lab Supervisor", "worksFor": {"@type": "CollegeOrUniversity", "name": "Al Ain University", "url": "https://aau.ac.ae/"},
+            "jobTitle": SITE["role"], "worksFor": {"@type": "CollegeOrUniversity", "name": "Al Ain University", "url": "https://aau.ac.ae/"},
             "alumniOf": {"@type": "CollegeOrUniversity", "name": "Al Ain University"},
             "address": {"@type": "PostalAddress", "addressLocality": "Abu Dhabi", "addressCountry": "AE"},
             "knowsAbout": ["Cancer cell biology", "Chemotherapy resistance", "Cancer metabolism", "Bioinformatics", "Drug delivery"],
@@ -274,7 +300,7 @@ def page(fname, title, desc, body, schema=None, cls=""):
 {body}
 </main>
 {contact()}
-<footer class="foot"><div class="wrap"><p>{NAME}, Abu Dhabi. Part of <a href="https://scholarlybrightminds.github.io/">Scholarly Bright Minds</a>.</p><p>Citation counts from OpenAlex, Crossref and Semantic Scholar, {UPDATED_TXT}.</p></div></footer>
+<footer class="foot"><div class="wrap"><p>{NAME}, Abu Dhabi. Part of <a href="https://scholarlybrightminds.github.io/">Scholarly Bright Minds</a>.</p><p>Updated {max(UPDATED.date(), SCHOLAR_DAY.date()):%-d %B %Y}.</p></div></footer>
 </body>
 </html>
 '''
@@ -293,17 +319,12 @@ def paper_row(p, level="h3"):
 <p class="by">{me(p["authors"])}. <cite>{E(p["venue"])}</cite> {p["year"]}{ref}.</p>{part}<p class="bits">{"".join(b for b in bits if b)}</p></li>'''
 
 
-LINES = [("Lung", "A549, NCI-H292"), ("Breast", "MCF-7, MDA-MB-231, MDA-MB-468, SK-BR-3"), ("Pancreas", "PANC-1, MIA PaCa-2, Capan-1"), ("Control", "Fibroblasts")]
-METHODS = [("Viability and death", "MTT, ROS assays, live-cell imaging on the Incucyte SX5 with fluorescent apoptosis and cytotoxicity assays"),
-           ("Migration", "Wound-healing scratch assay"),
-           ("Protein and RNA", "Western blot, protein extraction, BCA quantification, RNA extraction"),
-           ("Metabolism", "Seahorse extracellular flux analysis, cold-methanol metabolite extraction"),
-           ("Public cancer data", "UALCAN, Kaplan–Meier Plotter, cBioPortal, TIMER3, TISCH2, DGIdb, Open Targets, KEGG, Gene Ontology"),
-           ("Drug delivery", "Controlled-release matrices, nanoformulation, cubosomes, dissolution testing, FTIR, DSC, TGA, XRD, SEM")]
-
-
 def dl(rows):
     return "".join(f"<div><dt>{E(a)}</dt><dd>{b}</dd></div>" for a, b in rows)
+
+
+def sub(text):
+    return E(text).replace("₅₀", "<sub>50</sub>")
 
 
 def lapse():
@@ -323,25 +344,26 @@ def home():
   <div class="portrait">{field()}<img src="assets/img/molham-960.webp" srcset="assets/img/molham-560.webp 560w, assets/img/molham-960.webp 960w" sizes="(max-width: 860px) 92vw, 540px" width="960" height="925" alt="Portrait of Molham Sakkal" fetchpriority="high"></div>
   <div class="hero-words">
     <h1>{NAME}</h1>
-    <p class="title">Research and Lab Supervisor<br>Al Ain University, Abu Dhabi</p>
-    <p class="lede">I am a cancer biology researcher with a background in pharmacy. I study how cancer cells respond to treatment, chemotherapy resistance in breast cancer, and drug delivery.</p>
+    <p class="title">{E(SITE["role"])}<br>Al Ain University, Abu Dhabi</p>
+    <p class="lede">{E(SITE["intro"])}</p>
     <p class="actions"><a class="btn" href="{CV_PDF}">Download CV</a><a class="btn quiet" href="publications.html">Publications</a></p>
     {profiles()}
   </div>
 </section>
 
-<section class="wrap facts"><h2>About</h2><dl class="table">{dl([
-        ("Positions", "Research and Lab Supervisor at the Health and Biomedical Research Center, Al Ain University, since October 2024. Collaborative Researcher at New York University Abu Dhabi since September 2026."),
+<section class="wrap facts"><h2>About</h2>{stats()}<dl class="table">{dl([
+        ("Positions", "Research and Laboratory Supervisor at the Health and Biomedical Research Center, Al Ain University, since October 2024. Collaborative Researcher at New York University Abu Dhabi since September 2026."),
         ("Education", "MSc in Pharmaceutical Sciences (GPA 3.94 of 4.00) and BSc in Pharmacy, Al Ain University. Licensed pharmacist in Abu Dhabi."),
-        ("Publications", f'<a href="publications.html">{len(PAPERS)} peer-reviewed publications</a>, with {FIRST} as first author and {COFIRST} as co-first author.'),
-        ("Teaching", "Advanced Biotechnology practical sessions. Research training for 30 students.")])}</dl></section>
+        ("Teaching", E(SITE["teaching"]))])}</dl></section>
 
 <section class="wrap work"><h2>Research</h2>
   <div class="area">
     <figure class="bench">{svg}
       <div class="dose"><label for="dose">Dose</label><input id="dose" type="range" min="0" max="{STEPS}" step="1" value="{SHOWN}" aria-describedby="plate-says"><p id="plate-says">{n} of 96 wells alive</p></div>
       <figcaption>Simulated MTT plate. Purple wells contain living cells.</figcaption></figure>
-    <div><h3>Cancer cell biology</h3><p>I test single drugs, combinations and new formulations on lung, breast and pancreatic cancer cells, and measure viability, migration and protein expression. At NYU Abu Dhabi I contribute to a project on metabolism and chemotherapy resistance in breast cancer.</p></div>
+    <div><h3>Cancer cell biology</h3><p>I test single drugs, combinations and new formulations on lung, breast and pancreatic cancer cells.</p>
+      <ul class="tech">{"".join(f"<li>{sub(x)}</li>" for x in SITE["techniques"])}</ul>
+      <h4>Ongoing research techniques</h4><ul class="tech">{"".join(f"<li>{sub(x)}</li>" for x in SITE["ongoing_techniques"])}</ul></div>
   </div>
   <div class="area">
     <div><h3>Bioinformatics</h3><p>I analyse public cancer data for gene expression, survival and drug targets, and use the results to support laboratory work. The {doi_link(PLOS, "PLOS ONE paper")} compares metabolic genes in lung and breast cancer.</p></div>
@@ -355,7 +377,7 @@ def home():
 </section>
 
 <section class="wrap picks"><h2>Selected publications</h2><ol class="papers">{"".join(paper_row(BY_DOI[d]) for d in selected)}</ol><p class="after"><a href="publications.html">All publications</a></p></section>'''
-    page("index.html", f"{NAME} | Cancer biology researcher", f"Molham Sakkal is a cancer biology researcher and lab supervisor at Al Ain University, Abu Dhabi, with {len(PAPERS)} peer-reviewed publications.",
+    page("index.html", f"{NAME} | Cancer biology researcher", f"Molham Sakkal is a cancer biology researcher and laboratory supervisor at Al Ain University, Abu Dhabi, with {len(PAPERS)} peer-reviewed publications.",
          body, [{"@type": "ProfilePage", "@id": URL + "#profilepage", "url": URL, "name": NAME, "dateModified": f"{UPDATED:%Y-%m-%d}", "mainEntity": {"@id": URL + "#person"}}], "home")
 
 
@@ -393,10 +415,9 @@ def publications():
     filters = [("all", "All"), ("lead", "First or co-first author"), ("cancer", "Cancer"), ("delivery", "Drug delivery"), ("data", "Bioinformatics and AI"), ("review", "Reviews")]
     btns = "".join(f'<label><input type="radio" name="f" value="{k}"{" checked" if k == "all" else ""}><span>{t}</span></label>' for k, t in filters)
     body = f'''<section class="wrap intro"><h1>Publications</h1>
-<p class="lede">{len(PAPERS)} peer-reviewed publications, with {FIRST} as first author and {COFIRST} as co-first author.</p>
-<p class="small">Cited {CITES} times, h-index {HINDEX}. Counts are the highest reported by OpenAlex, Crossref or Semantic Scholar, checked {UPDATED_TXT}. Contributions follow the statements printed in the papers. Full lists: <a href="{E(LINKS['scholar'])}">Google Scholar</a>, <a href="{LINKS['scopus']}">Scopus</a>.</p></section>
+<div class="impact">{stats(False)}{cite_chart()}</div></section>
 <form class="wrap filter" aria-label="Filter publications"><fieldset><legend class="vh">Show</legend>{btns}</fieldset><p class="count" role="status"></p></form>
-<div class="wrap years">{groups}<p class="small">† Equal contribution.</p></div>'''
+<div class="wrap years">{groups}<p class="small">† Equal contribution.</p><p class="small">The count beside each paper is the highest reported by OpenAlex, Crossref or Semantic Scholar on {UPDATED_TXT}, so the counts can differ from Google Scholar. Contributions follow the statements printed in the papers. Full lists: <a href="{E(LINKS['scholar'])}">Google Scholar</a>, <a href="{LINKS['scopus']}">Scopus</a>.</p></div>'''
     items = [{"@type": "ScholarlyArticle", "headline": p["title"], "author": [{"@type": "Person", "name": a.strip().rstrip("†")} for a in p["authors"].split(",")], "isPartOf": {"@type": "Periodical", "name": p["venue"]},
               "datePublished": str(p["year"]), "sameAs": "https://doi.org/" + p["doi"], "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": p["doi"]}} for p in PAPERS]
     page("publications.html", f"Publications | {NAME}", f"{len(PAPERS)} peer-reviewed publications by Molham Sakkal on cancer biology, drug delivery and bioinformatics.", body,
@@ -412,51 +433,35 @@ def questions():
     page("questions.html", f"Quiz | {NAME}", "Three short questions based on publications by Molham Sakkal.", body)
 
 
-JOBS = [("October 2024 to now", "Research and Lab Supervisor", "Health and Biomedical Research Center, Al Ain University, Abu Dhabi",
-         ["Test anticancer compounds, combinations and formulations on lung and breast cancer cells: culture, MTT, scratch and ROS assays, Western blot, RNA extraction.",
-          "Analyse gene expression, survival, biomarkers and pathways in public cancer data. One co-first-author paper so far.",
-          "Contribute to planning, analysis, figures and writing across about 35 research projects.",
-          "Teach Advanced Biotechnology practicals and train 30 students in research skills, safety and reporting.",
-          "Coordinate the daily work of the centre and its cell culture lab."]),
-        ("September 2026 to now", "Collaborative Researcher", "New York University Abu Dhabi",
-         ["Grant-funded project on metabolic reprogramming and chemotherapy resistance in breast cancer.",
-          "Cell culture, drug treatment and live-cell imaging on the Incucyte SX5, with fluorescent assays for cell death.",
-          "Cold-methanol metabolite extraction, BCA protein quantification and Seahorse flux analysis."]),
-        ("October to December 2025", "External Research Intern", "New York University Abu Dhabi, with Dr Mostafa Khair", ["Eight weeks of RNA extraction, Western blotting and MTT assays on treated cancer cells."]),
-        ("July 2024 to January 2025", "Pharmacy Intern", "Al Thiqa Pharmacy, UAE", ["Prescriptions, dispensing and patient counselling."]),
-        ("January 2022 to January 2024", "Laboratory and Research Assistant", "College of Pharmacy, Al Ain University",
-         ["Dissolution testing and sample characterisation (SEM, XRD, FTIR, DSC, TGA), contributing to five papers in 2023 and 2024.", "Helped teach MSc and undergraduate labs."]),
-        ("June to December 2021", "Pharmacy and industry training", "Burjeel Medical City, ADCAN Pharma and Burjeel pharmacies, UAE", ["Clinical, retail and manufacturing placements."])]
+NOBREAK = chr(0x2060)  # keeps a range of years on one line
+
+
+def cv_entries(rows):
+    def one(x):
+        note = f'<p class="note">{E(x["note"])}</p>' if x.get("note") else ""
+        points = f'<ul>{"".join(f"<li>{E(p)}</li>" for p in x["points"])}</ul>' if x["points"] else ""
+        return f'<li><p class="when">{E(x["when"])}</p><div><h3>{E(x["title"])}</h3><p class="where">{E(x["where"])}</p>{note}{points}</div></li>'
+    return f'<ol class="jobs">{"".join(one(x) for x in rows)}</ol>'
 
 
 def about():
-    jobs = "".join(f'<li><p class="when">{a}</p><div><h3>{b}</h3><p class="where">{c}</p><ul>{"".join(f"<li>{x}</li>" for x in d)}</ul></div></li>' for a, b, c, d in JOBS)
+    table = lambda rows: f'<dl class="table">{dl([(a, E(b)) for a, b in rows])}</dl>'
     body = f'''<section class="wrap intro cv-top"><img src="assets/img/molham-560.webp" width="560" height="538" alt="Portrait of Molham Sakkal"><div><h1>{SITE["full_name"]}</h1>
-<p class="lede">Cancer biology researcher with four years of laboratory experience, an MSc in Pharmaceutical Sciences and {len(PAPERS)} peer-reviewed publications.</p>
+<p class="lede">{E(CV["tagline"])}</p>
 <p class="actions"><a class="btn" href="{CV_PDF}">Download PDF</a><a class="btn quiet" href="mailto:{EMAIL}">Email</a></p>
 <p class="print-only">{EMAIL}. {URL}</p></div></section>
-<section class="wrap cv"><h2>Experience</h2><ol class="jobs">{jobs}</ol></section>
-<section class="wrap cv"><h2>Education</h2><dl class="table">{dl([
-        ("2022 to 2024", "<b>MSc in Pharmaceutical Sciences</b>, Al Ain University. GPA 3.94 of 4.00, on a Postgraduate Research Scholarship. Thesis: a controlled-release system for a BCS Class I drug in a poloxamer-based matrix."),
-        ("2016 to 2021", "<b>BSc in Pharmacy</b>, Al Ain University. GPA 3.63 of 4.00, honour student."),
-        ("Licence", "Department of Health licensed pharmacist, Abu Dhabi."),
-        ("Languages", "Arabic (native), English (IELTS 7.0), German (A1, Goethe-Institut).")])}</dl></section>
-<section class="wrap cv bench-list"><h2>Skills</h2><div class="cols"><div><h3>Cell lines</h3><dl class="table">{dl(LINES)}</dl></div><div><h3>Methods</h3><dl class="table">{dl(METHODS + [("Analysis and writing", "GraphPad Prism, Excel, scientific figures, manuscripts"), ("Lab", "Training students, safety, coordinating a shared cell culture lab")])}</dl></div></div></section>
-<section class="wrap cv"><h2>Awards</h2><dl class="table">{dl([
-        ("2023", "First place, postgraduate poster competition, First AAU International Conference on Pharmacy and Biomedical Sciences."),
-        ("2022", "Postgraduate Research Scholarship Scheme, Al Ain University."),
-        ("2018", "Honour student, BSc in Pharmacy, Al Ain University."),
-        ("2014", "First place, scientific research category, Environmental Awareness Competition 13, Environment Agency – Abu Dhabi.")])}</dl></section>
-<section class="wrap cv" id="conferences"><h2>Conferences</h2><dl class="table">{dl([
-        ("2025", "Second AAU International Conference on Pharmacy and Biomedical Sciences. 10th UAE Graduate Students Research Conference, American University of Sharjah."),
-        ("2024", "Second AAU Health and Biomedical Postgraduate Symposium."), ("2023", "Sharjah University Pharmacy Students Conference."),
-        ("2022", "Ninth Undergraduate Research Competition."), ("2020", "DUPHAT.")])}</dl></section>
-<section class="wrap cv"><h2>Academic service</h2><dl class="table">{dl([
-        ("2025 to 2026", "Curriculum Committee, member. Also 2020 to 2021."), ("2022 to 2024", "Student Activities Committee, coordinator."),
-        ("2023", "Professional Development Committee, organiser."), ("2019 to 2020", "Research and Laboratories Committee, member."), ("2018 to 2020", "Pharmacy Student Council, member.")])}</dl></section>
-<section class="wrap cv"><h2>Publications</h2><p>{len(PAPERS)} peer-reviewed publications, with {FIRST} as first author and {COFIRST} as co-first author. <a href="publications.html">Full list</a>. References on request.</p>
-<ol class="print-only refs">{"".join(f'<li>{me(p["authors"])}. {E(p["title"])}. <cite>{E(p["venue"])}</cite>. {p["year"]}. doi:{E(p["doi"])}</li>' for p in PAPERS)}</ol></section>'''
-    page("about.html", f"CV | {NAME}", "Experience, education, lab skills, awards and service of Molham Sakkal, cancer biology researcher in Abu Dhabi.", body, None, "cv-page")
+<section class="wrap cv"><h2>Academic profile</h2><p class="prose">{E(CV["profile"])}</p></section>
+<section class="wrap cv"><h2>Professional experience</h2>{cv_entries(CV["experience"])}</section>
+<section class="wrap cv"><h2>Education</h2>{cv_entries(CV["education"])}</section>
+<section class="wrap cv"><h2>Research focus</h2>{table(CV["focus"])}</section>
+<section class="wrap cv"><h2>Technical skills</h2>{table(CV["skills"])}</section>
+<section class="wrap cv" id="conferences"><h2>Awards and conferences</h2>{table([*CV["awards"], ("Additional participation", CV["participation"])])}</section>
+<section class="wrap cv"><h2>Languages</h2><p>{E(CV["languages"])}</p></section>
+<section class="wrap cv"><h2>Academic service</h2>{table([(a.replace("–", NOBREAK + "–" + NOBREAK), b) for a, b in CV["service"]])}</section>
+<section class="wrap cv"><h2>Peer-reviewed publications</h2><p>{len(PAPERS)} publications, {FIRST} as first author and {COFIRST} as co-first author. <a href="publications.html">Full list</a></p></section>
+<section class="wrap cv"><h2>Ongoing research and manuscripts</h2><ul class="plain">{"".join(f"<li>{me(x)}</li>" for x in CV["ongoing"])}</ul></section>
+<section class="wrap cv"><h2>References</h2><p>Available on request.</p></section>'''
+    page("about.html", f"CV | {NAME}", "Curriculum vitae of Molham Sakkal, cancer biology researcher in Abu Dhabi.", body, None, "cv-page")
 
 
 def extras():
@@ -488,8 +493,13 @@ def check():
         mails = {m.lower() for m in re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", f.read_text(encoding="utf-8"))} - {EMAIL.lower(), EMAIL.lower() + "."}
         if mails:
             bad.append(f"{f.name}: holds {len(mails)} email address(es) that are not Molham's")
-    if f"Cited {CITES} times, h-index {HINDEX}" not in (ROOT / "publications.html").read_text(encoding="utf-8"):
-        bad.append("publications.html does not show the counts in metrics.json")
+    for f in ("index.html", "publications.html"):
+        if f'<strong>{SCHOLAR["citations"]}</strong> <span>Citations' not in (ROOT / f).read_text(encoding="utf-8"):
+            bad.append(f"{f} does not show the Google Scholar numbers in content/site.json")
+    if sum(SCHOLAR["by_year"].values()) > SCHOLAR["citations"]:
+        bad.append("content/site.json: the yearly citations add up to more than the total")
+    if re.search(r"\+971|\b05\d[ -]?\d{3}", "".join(p.read_text(encoding="utf-8") for p in pages)):
+        bad.append("a page holds a phone number")
     if bad:
         raise SystemExit("build stopped:\n  " + "\n  ".join(bad))
 
@@ -500,4 +510,4 @@ if __name__ == "__main__":
     for p in PAPERS:
         if not p["summary"]:
             print(f"note: {p['doi']} has no summary yet, add it to content/papers.json")
-    print(f"built: {len(PAPERS)} papers, {LEAD} as first or co-first, {CITES} citations, h-index {HINDEX}")
+    print(f"built: {len(PAPERS)} papers, {LEAD} as first or co-first, {CITES} citations in the open indexes, {SCHOLAR["citations"]} in Google Scholar")

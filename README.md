@@ -1,6 +1,6 @@
 # Molham Sakkal
 
-Website of Molham Sakkal, Research and Lab Supervisor at Al Ain University, Abu Dhabi.
+Website of Molham Sakkal, Research & Laboratory Supervisor at Al Ain University, Abu Dhabi.
 
 https://scholarlybrightminds.github.io/molhamsakkal/
 
@@ -11,20 +11,22 @@ Edit a file in `content/`, run the builder, and commit everything it changed.
 | To change | Edit |
 |---|---|
 | A publication's summary, contribution and topics | `content/papers.json` |
-| The contact line, email and profile links | `content/site.json` |
-| Jobs, education, awards, page text | the page functions in `build_site.py` |
+| Introduction, role, teaching text, techniques, email and profile links | `content/site.json` |
+| The Google Scholar numbers and yearly citations | `scholar` in `content/site.json`, read from the Scholar profile by hand. Change the date too |
+| The CV page | `content/cv.json`, in the same words as the Word CV |
+| The CV PDF | Save the Word CV as `Molham-Sakkal-CV.pdf`, without the phone number and the referees' contact details |
+| Other page text | the page functions in `build_site.py` |
 | Colours, type, spacing | `assets/site.css` (the reasons are in `DESIGN.md`) |
 
 ```bash
-python3 build_site.py     # writes every page, then checks links, counts and stray email addresses
-./build_cv_pdf.sh         # prints the CV page to Molham-Sakkal-CV.pdf, needs Chrome
+python3 build_site.py     # writes every page, then checks links, counts, stray email addresses and phone numbers
 ```
 
 Do not edit the `.html` files. The builder overwrites them.
 
 ## What runs by itself
 
-Every Monday a GitHub Action updates the citation counts from OpenAlex, Crossref and Semantic Scholar and rebuilds the pages. A new paper appears on the publications page without a summary until one is added to `content/papers.json`. The CV PDF is not rebuilt by the Action.
+Every Monday a GitHub Action updates the count beside each paper from OpenAlex, Crossref and Semantic Scholar and rebuilds the pages. The Google Scholar numbers do not update by themselves. A new paper appears on the publications page without a summary until one is added to `content/papers.json`.
 
 ## Sources and licences
 

@@ -27,7 +27,7 @@ Each element plays once. With reduced motion everything shows its final state.
 |---|---|
 | First screen | Name, role, text and buttons rise in order. The portrait moves up. The wells behind it change from purple to yellow, column by column |
 | Plate | The dose runs from zero to the top when the plate comes into view |
-| Curves and heat map | Draw and unroll when they come into view |
+| Curves, heat map and citation bars | Draw, unroll and grow when they come into view |
 | Scratch images | 0, 24, 48 and 72 hours play in order, with a Replay button |
 | Rows further down | Rise slightly as they come into view |
 | Between pages | Short crossfade |
@@ -35,6 +35,7 @@ Each element plays once. With reduced motion everything shows its final state.
 ## Content rules
 
 - Headings name the section in one to three words, without commas or slogans: Publications, Research, Quiz.
+- The CV page uses the words of the Word CV. Google Scholar numbers always carry the date they were read.
 - Every claim is in the CV or in a published paper. "Contribution" follows the paper's own contribution statement.
 - No unpublished manuscripts, no phone number, no contact details of other people.
 - Simulations say so beside the picture.
