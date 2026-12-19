@@ -69,7 +69,7 @@
   }
 
   // curves draw and the heat map unrolls as they come into view
-  $$("figure.curve,figure.heat").forEach(f => onView(f, () => f.classList.add("play"), 0.15));
+  $$("figure.curve,figure.heat,figure.cites").forEach(f => onView(f, () => f.classList.add("play"), 0.15));
 
   // paper and table rows below the first screen rise once. They stay visible if this never runs
   if (!calm && "IntersectionObserver" in window) {
@@ -79,7 +79,7 @@
         e.target.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: [0, 50, 90, 120][Math.min(i, 3)], easing: "cubic-bezier(.23,1,.32,1)", fill: "backwards" });
       });
     });
-    $$(".paper,.table>div,.jobs>li,.area h3,.area h3+p,main section>h2").forEach(e => { if (e.getBoundingClientRect().top > innerHeight) io.observe(e); });
+    $$(".paper,.table>div,.jobs>li,.area h3,.area h3+p,.tech,.stats li,main section>h2").forEach(e => { if (e.getBoundingClientRect().top > innerHeight) io.observe(e); });
   }
 
   // questions

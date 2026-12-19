@@ -1,0 +1,168 @@
+{
+  "_about": "Molham's CV in his own words, copied from his Word file of 19 December 2026. The CV page shows it. Molham-Sakkal-CV.pdf is the same CV, saved from Word without the phone number and the referees' contact details. Change both together.",
+  "tagline": "Cancer Biology | Biotechnology | Bioinformatics | Pharmaceutical Sciences",
+  "profile": "Cancer biology researcher with four years of laboratory experience, an MSc in Pharmaceutical Sciences (GPA 3.94/4.00), and 17 peer-reviewed publications (6 first-author, 1 co-first-author). Currently Research and Lab Supervisor at Al Ain University and a collaborative researcher at NYU Abu Dhabi, investigating anticancer treatment responses through cell-based assays, live-cell imaging (Incucyte SX5), Seahorse extracellular flux analysis, and metabolite extraction with BCA protein quantification. Integrates experimental research with bioinformatics analyses of cancer gene expression, survival, biomarkers, and molecular pathways, supported by a background in drug delivery. Seeking a PhD in cancer biology or biotechnology to investigate therapeutic mechanisms and advance translational research.",
+  "experience": [
+    {
+      "title": "Research and Lab Supervisor",
+      "when": "Oct 2024 – Present",
+      "where": "Health and Biomedical Research Center, Al Ain University, Abu Dhabi, UAE",
+      "points": [
+        "Conduct cell-based cancer research using lung and breast cancer models to evaluate anticancer compounds, drug combinations, and formulation-based treatments through cell culture, MTT viability assays, wound-healing assays, ROS assays, Western blotting, and RNA extraction.",
+        "Perform bioinformatics analyses of gene expression, survival, biomarkers, drug–gene interactions, and pathway enrichment using public resources (UALCAN, Kaplan–Meier Plotter, cBioPortal, TIMER3, TISCH2, DGIdb, Open Targets, KEGG, and Gene Ontology), with one co-first-author publication (PLOS ONE, 2026) and four ongoing bioinformatics projects.",
+        "Contribute to experimental planning, data analysis, figure preparation, and manuscript writing across approximately 35 research projects.",
+        "Teach Advanced Biotechnology practical sessions and train 30 students in research skills, laboratory safety, documentation, and scientific reporting.",
+        "Coordinate daily operations of the research center and cell culture laboratory, including experimental workflows and safety."
+      ]
+    },
+    {
+      "title": "Collaborative Researcher",
+      "when": "Sep 2026 – Present",
+      "where": "New York University Abu Dhabi (NYUAD), Abu Dhabi, UAE",
+      "points": [
+        "Contribute to a grant-funded collaborative project investigating metabolic reprogramming and chemotherapy resistance in breast cancer, with a focus on metabolic characterization, therapeutic sensitization, and identifying potential biomarkers for personalized treatment.",
+        "Perform cell culture, experimental preparation, drug treatment, and real-time live-cell imaging using the Incucyte SX5 system.",
+        "Apply fluorescence-based assays to assess apoptosis, cytotoxicity, and treatment responses over time.",
+        "Performed cold-methanol metabolite extraction and BCA protein quantification for metabolic studies; performed Seahorse extracellular flux analysis."
+      ]
+    },
+    {
+      "title": "External Research Intern",
+      "when": "Oct 2025 – Dec 2025",
+      "where": "New York University Abu Dhabi (NYUAD), Abu Dhabi, UAE",
+      "points": [
+        "Completed an 8-week research internship under the supervision of Dr. Mostafa Khair, contributing to collaborative cancer research between NYU Abu Dhabi and Al Ain University.",
+        "Performed RNA extraction, Western blotting, and MTT viability assays to evaluate cancer cell responses to treatment."
+      ]
+    },
+    {
+      "title": "Pharmacy Internship Program",
+      "when": "Jul 2024 – Jan 2025",
+      "where": "Al Thiqa Pharmacy, UAE",
+      "points": [
+        "Completed a pharmacy internship program covering retail pharmacy practice, prescription handling, medication dispensing, patient counselling, and daily pharmacy operations.",
+        "Department of Health (DOH) Licensed Pharmacist, Abu Dhabi, UAE."
+      ]
+    },
+    {
+      "title": "Laboratory & Research Assistant",
+      "when": "Jan 2022 – Jan 2024",
+      "where": "College of Pharmacy, Al Ain University, Abu Dhabi, UAE",
+      "points": [
+        "Performed pharmaceutical sciences research, including dissolution testing and sample characterization (SEM, XRD, FTIR, DSC, TGA), data interpretation, and manuscript preparation, contributing to five peer-reviewed publications (2023–2024).",
+        "Supported MSc and undergraduate laboratory teaching, including practical demonstrations, student assessment, and scientific interpretation."
+      ]
+    },
+    {
+      "title": "Pharmacy & Industrial Training",
+      "when": "Jun 2021 – Dec 2021",
+      "where": "Burjeel Medical City, ADCAN Pharma, and Burjeel Retail Pharmacies, UAE",
+      "points": [
+        "Completed clinical, retail, and industrial pharmacy training covering medication safety, patient counselling, prescription interpretation, quality standards, and exposure to R&D and manufacturing workflows."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "Master of Science in Pharmaceutical Sciences",
+      "when": "2022 – 2024",
+      "where": "College of Pharmacy, Al Ain University, Abu Dhabi, UAE",
+      "points": [
+        "Thesis: Development, characterization, and in vitro evaluation of a modified controlled-release delivery system for a BCS Class I drug using a poloxamer-based matrix system.",
+        "Research involved formulation development, dissolution testing, physicochemical characterization, stability assessment, and data analysis."
+      ],
+      "note": "GPA: 3.94/4.00 (Excellent) | Postgraduate Research Scholarship Scheme"
+    },
+    {
+      "title": "Bachelor of Science in Pharmacy",
+      "when": "2016 – 2021",
+      "where": "College of Pharmacy, Al Ain University, Abu Dhabi, UAE",
+      "points": [],
+      "note": "GPA: 3.63/4.00 | Honor Student recognition"
+    }
+  ],
+  "focus": [
+    [
+      "Cancer Biology and Biotechnology",
+      "Evaluation of anticancer compounds, drug combinations, and formulation-based treatments in lung (A549, NCI-H292), breast (MCF-7, MDA-MB-231, MDA-MB-468, SK-BR-3), and pancreatic (PANC-1, MIA PaCa-2, Capan-1) cancer cell models, including studies with fibroblast controls. Research approaches include cell viability, migration, ROS, protein expression, apoptosis, and live-cell imaging assays."
+    ],
+    [
+      "Bioinformatics-Guided Cancer Research",
+      "Analysis of gene expression, survival outcomes, biomarkers, drug–gene interactions, and pathway enrichment using public cancer datasets to support hypothesis development and experimental research."
+    ],
+    [
+      "Therapeutic Drug Delivery",
+      "Development and evaluation of controlled-release drug delivery systems during MSc research, alongside contributions to nanoformulation and cubosome projects, supporting translational therapeutic research."
+    ]
+  ],
+  "skills": [
+    [
+      "Cell Culture & Biotechnology",
+      "Cell culture (thawing/freezing, subculturing, counting, seeding, treatment preparation) in lung, breast, and pancreatic cancer models and fibroblasts; MTT, wound-healing, and ROS assays; Western blotting; RNA extraction; live-cell imaging (Incucyte SX5) with fluorescence-based apoptosis and cytotoxicity assays."
+    ],
+    [
+      "Metabolism & Extraction",
+      "Seahorse extracellular flux analysis; cold-methanol metabolite extraction (sonication, centrifugation, solvent evaporation); protein extraction and BCA quantification."
+    ],
+    [
+      "Bioinformatics & Data Analysis",
+      "UALCAN, Kaplan–Meier Plotter, DGIdb, Open Targets, KEGG, TIMER3, cBioPortal, TISCH2, Gene Ontology resources; GraphPad Prism; Microsoft Excel; literature mining."
+    ],
+    [
+      "Drug Delivery & Characterization",
+      "Controlled-release systems, nanoformulation and cubosome research, excipient selection, dissolution testing, in vitro evaluation; FTIR, DSC, TGA, XRD, SEM."
+    ],
+    [
+      "Research Skills",
+      "Manuscript writing, scientific figure preparation, statistical analysis, scientific presentations, student training, laboratory management, interdisciplinary collaboration."
+    ]
+  ],
+  "awards": [
+    [
+      "2023",
+      "First Place, Postgraduate Poster Competition, First AAU International Conference on Pharmacy and Biomedical Sciences"
+    ],
+    [
+      "2022",
+      "Postgraduate Research Scholarship Scheme, MSc in Pharmaceutical Sciences, Al Ain University"
+    ],
+    [
+      "2018",
+      "Honor Student in Bachelor of Science in Pharmacy, Al Ain University"
+    ],
+    [
+      "2014",
+      "First Place, Environmental Awareness Competition 13, Scientific Research Category, Environment Agency – Abu Dhabi"
+    ]
+  ],
+  "participation": "Second AAU International Conference on Pharmacy and Biomedical Sciences, Al Ain University (2025); 10th UAE Graduate Students Research Conference (UAEGSRC 2025), American University of Sharjah; Second AAU Health and Biomedical Postgraduate Symposium (2024); Sharjah University Pharmacy Students Conference (2023); Ninth Undergraduate Research Competition (2022); DUPHAT (2020).",
+  "languages": "Arabic (Native) | English (IELTS Overall Band 7.0) | German (A1, Goethe Institute)",
+  "service": [
+    [
+      "2020–2021; 2025–2026",
+      "Member, Curriculum Committee"
+    ],
+    [
+      "2022–2024",
+      "Coordinator, Student Activities Committee"
+    ],
+    [
+      "2023",
+      "Organizer, Professional Development Committee"
+    ],
+    [
+      "2019–2020",
+      "Member, Research and Laboratories Committee"
+    ],
+    [
+      "2018–2020",
+      "Pharmacy Student Council Member"
+    ]
+  ],
+  "ongoing": [
+    "Ramadan A, Dabbagh N, Sakkal M. Bacterial sensing genes as biomarkers of immunotherapy response in cancer. (Manuscript in preparation)",
+    "Mahmoud A, Sakkal M. Formulation and development and in vitro investigation of mucopenetrating cubosomes. (Manuscript writing stage)",
+    "Al-Damook N, Ghemrawi R, Sakkal M, Thomas S, Mousa W, Khoder G, Khair M. Thymoquinone enhances doxorubicin and gemcitabine efficacy in lung and breast cancer. (Ready for submission)",
+    "AlShami R, Oueis E, Mundra S, Ghemrawi R, Khair M, Sakkal M, Mousa WK. Decoding functional and chemical diversity of desert fungal microbiome through integrated bioactivity and metabolomic profiling for drug discovery. (Ready for submission)"
+  ]
+}

@@ -10,5 +10,39 @@
     "orcid": "https://orcid.org/0000-0001-6081-1284",
     "linkedin": "https://www.linkedin.com/in/mohd-molham-sakkal/"
   },
-  "contact_line": "I welcome messages about research positions and collaborations."
+  "contact_line": "I welcome messages about research positions and collaborations.",
+  "role": "Research & Laboratory Supervisor",
+  "intro": "I am a cancer biology researcher with a background in pharmaceutical sciences. My research focuses on understanding how cancer cells respond and adapt to therapeutic interventions, with particular interests in cancer metabolism, drug resistance, and novel therapeutic strategies. I aim to bridge experimental cancer biology and translational drug development.",
+  "teaching": "Teaching Advanced Biotechnology practical sessions and providing hands-on research training to over 30 students in cell culture, laboratory techniques, experimental design, and data analysis.",
+  "techniques": [
+    "Mammalian cancer cell culture",
+    "Cell viability and cytotoxicity assays (MTT and MTS)",
+    "Dose–response analysis and IC₅₀ determination",
+    "Drug combination studies",
+    "Live-cell imaging (Incucyte SX5)",
+    "Cell proliferation and growth kinetics",
+    "Cell migration (scratch wound-healing assay)",
+    "Apoptosis detection (Annexin V)",
+    "Cell death analysis (Cytotox NIR)",
+    "Reactive oxygen species (ROS) assays",
+    "Western blotting",
+    "RNA extraction",
+    "Fluorescence imaging and microscopy",
+    "Quantitative cellular image analysis"
+  ],
+  "ongoing_techniques": [
+    "Cellular metabolic profiling (Seahorse XF)",
+    "Metabolomics"
+  ],
+  "scholar": {
+    "read": "2026-12-20",
+    "citations": 179,
+    "h_index": 8,
+    "by_year": {
+      "2023": 4,
+      "2024": 16,
+      "2025": 57,
+      "2026": 96
+    }
+  }
 }
