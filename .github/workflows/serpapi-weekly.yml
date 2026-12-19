@@ -1,154 +1,53 @@
-name: Weekly OpenAlex + Crossref + ORCID Sync + SEO Build
+name: Weekly citation counts and page rebuild
 
+# Trigger: Mondays 05:00 UTC, or by hand.
+# Changes without a person: data/serpapi/*.json, the generated pages and sitemap.xml. Nothing else.
+# Stops by itself: the fetcher refuses to write when it finds under 80% of last week's papers,
+# and build_site.py exits with an error when a link, a count or an email address is wrong.
 on:
   schedule:
-    - cron: '0 5 * * 1'   # Every Monday at 05:00 UTC
+    - cron: '0 5 * * 1'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency: weekly
+
 jobs:
-  update-data:
+  update:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Install dependencies
-        run: pip install requests Pillow
-
-
-      - name: Fetch ORCID public record
+      - name: Read the ORCID record
+        # Only used to find new DOIs. The file holds contact details, so it is never committed.
         env:
-          ORCID_CLIENT_ID:     ${{ secrets.ORCID_CLIENT_ID }}
+          ORCID_CLIENT_ID: ${{ secrets.ORCID_CLIENT_ID }}
           ORCID_CLIENT_SECRET: ${{ secrets.ORCID_CLIENT_SECRET }}
-          ORCID_ID:            '0000-0001-6081-1284'
-        run: |
-          set -euo pipefail
-          python orcid_fetcher.py
+          ORCID_ID: '0000-0001-6081-1284'
+        run: python3 orcid_fetcher.py
 
-      - name: Fetch publications and citations from open indexes
-        # OpenAlex, Crossref and (when S2_API_KEY is set) Semantic Scholar.
-        # No SerpApi, no Google Scholar. Each paper's count is the highest any
-        # index reports. Refuses to write if it resolves under 80% of last
-        # week's papers, so an outage cannot publish a collapsed count.
-        # Several OpenAlex ids because OpenAlex splits one person across
-        # records when their name is spelled differently on different papers.
+      - name: Fetch papers and citation counts
+        # OpenAlex, Crossref and Semantic Scholar. Each paper gets the highest count any of them reports.
         env:
           OPENALEX_AUTHOR_IDS: 'A5072660555'
-          ORCID_ID:            '0000-0001-6081-1284'
-          SCHOLAR_AUTHOR_ID:   'JO1OQj8AAAAJ'
-          CROSSREF_MAILTO:     'editorial@scifiniti.com'
-          S2_API_KEY:          ${{ secrets.S2_API_KEY }}
+          ORCID_ID: '0000-0001-6081-1284'
+          SCHOLAR_AUTHOR_ID: 'JO1OQj8AAAAJ'
+          CROSSREF_MAILTO: 'editorial@scifiniti.com'
+          S2_API_KEY: ${{ secrets.S2_API_KEY }}
+        run: python3 citations_fetcher.py
+
+      - name: Build and check the pages
+        run: python3 build_site.py
+
+      - name: Commit
         run: |
           set -euo pipefail
-          python citations_fetcher.py
-
-      - name: Fetch OpenAlex author + works
-        env:
-          ORCID_ID:               '0000-0001-6081-1284'
-          OPENALEX_AUTHOR_ID:     'A5072660555'
-          OPENALEX_DISPLAY_NAME:  'Molham Sakkal'
-          OPENALEX_MAILTO:        'Molham.sakkal@gmail.com'
-        run: |
-          set -euo pipefail
-          python openalex_fetcher.py
-
-      - name: Pre-render publications + metrics into static HTML (SEO)
-        run: |
-          set -euo pipefail
-          python build_html.py
-
-      - name: Bake ORCID-verified panel into about.html
-        run: |
-          set -euo pipefail
-          python build_orcid_html.py
-
-      - name: Bake OpenAlex research-topics panel into about.html
-        run: |
-          set -euo pipefail
-          python build_openalex_html.py
-
-      - name: Bake co-author network into publications.html
-        run: |
-          set -euo pipefail
-          python build_coauthor_html.py
-
-      - name: Bake interactive research-map into research.html
-        # Reads data/openalex/openalex.json and bakes a force-directed
-        # concept graph (1 center node + top concepts + top topics, with
-        # weighted edges) into the RESEARCH-MAP marker block on
-        # research.html. Also embeds the graph JSON for research-map.js
-        # to pick up and run a spring simulation on top of the static SVG.
-        run: |
-          set -euo pipefail
-          python build_research_map.py
-
-      - name: Generate per-paper OG share cards
-        # Pillow-based renderer that emits 1200x630 PNGs into images/og/
-        # for each DOI-resolved publication plus one publications-summary
-        # card used by publications.html OG meta. Idempotent — each PNG
-        # is only rewritten if its byte content would change.
-        run: |
-          set -euo pipefail
-          python og_card_generator.py
-
-      - name: Update sitemap.xml lastmod for publications page
-        run: |
-          python - <<'PYEOF'
-          import re
-          from datetime import datetime, timezone
-          from pathlib import Path
-          today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-          p = Path("sitemap.xml")
-          if not p.exists():
-              raise SystemExit(0)
-          t = p.read_text(encoding="utf-8")
-          pat = re.compile(
-              r'(<url>\s*<loc>https://scholarlybrightminds.github.io/molhamsakkal/publications\.html</loc>)(.*?)(</url>)',
-              re.DOTALL,
-          )
-          def _bump(m):
-              body = m.group(2)
-              if "<lastmod>" in body:
-                  body = re.sub(r'<lastmod>[^<]+</lastmod>', f'<lastmod>{today}</lastmod>', body)
-              else:
-                  body = body + f'    <lastmod>{today}</lastmod>\n  '
-              return m.group(1) + body + m.group(3)
-          new = pat.sub(_bump, t)
-          if new != t:
-              p.write_text(new, encoding="utf-8")
-              print(f"sitemap.xml: bumped publications lastmod to {today}")
-          PYEOF
-
-      - name: Upload data artifacts
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: serpapi-data
-          path: data/serpapi/
-          retention-days: 7
-
-      - name: Commit updated data, HTML, and sitemap
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: 'docs: weekly Scholar + ORCID + OpenAlex sync + SEO rebuild'
-          file_pattern: |
-            data/serpapi/*.json
-            data/serpapi/*.csv
-            data/orcid/*.json
-            data/openalex/*.json
-            publications.html
-            about.html
-            research.html
-            theme.config.js
-            sitemap.xml
-            images/og/*.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/serpapi/*.json ./*.html sitemap.xml
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -m "Weekly citation counts and page rebuild"
+          git push

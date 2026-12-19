@@ -1,0 +1,18 @@
+{
+  "_about": "All the words on the site that are not about a single paper. Edit here, then run: python3 build_site.py",
+  "url": "https://scholarlybrightminds.github.io/molhamsakkal/",
+  "name": "Molham Sakkal",
+  "full_name": "Mohd Molham Sakkal",
+  "email": "Molham.Sakkal@gmail.com",
+  "links": {
+    "scholar": "https://scholar.google.com/citations?user=JO1OQj8AAAAJ&hl=en",
+    "scopus": "https://www.scopus.com/authid/detail.uri?authorId=58209400600",
+    "orcid": "https://orcid.org/0000-0001-6081-1284",
+    "linkedin": "https://www.linkedin.com/in/mohd-molham-sakkal/"
+  },
+  "availability": {
+    "_about": "The closing block on every page. Plain wording that fits a PhD application and a job application. Change it here and run the builder.",
+    "heading": "I welcome messages about research positions and collaborations",
+    "text": "I have four years of laboratory experience, help run a cell culture lab, train students in research skills, and hold a pharmacist's licence in Abu Dhabi."
+  }
+}

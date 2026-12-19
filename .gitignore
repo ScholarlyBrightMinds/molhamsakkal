@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+.DS_Store
+# fetched by the weekly job to find new DOIs; holds contact details, never commit
+data/orcid/
+data/openalex/
