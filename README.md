@@ -10,8 +10,8 @@ Edit a file in `content/`, run the builder, and commit everything it changed.
 
 | To change | Edit |
 |---|---|
-| A paper's summary, your part in it, its topics | `content/papers.json` |
-| The line about research positions, email, profile links | `content/site.json` |
+| A publication's summary, contribution and topics | `content/papers.json` |
+| The contact line, email and profile links | `content/site.json` |
 | Jobs, education, awards, page text | the page functions in `build_site.py` |
 | Colours, type, spacing | `assets/site.css` (the reasons are in `DESIGN.md`) |
 

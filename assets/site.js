@@ -3,13 +3,23 @@
   const root = document.documentElement, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // run once when at least `part` of the element is on screen. Not at all with reduced motion
+  function onView(el, run, part) {
+    if (!el || calm || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); run(); } }, { threshold: part });
+    io.observe(el);
+  }
+
   // theme
   $(".theme")?.addEventListener("click", e => {
     const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     const set = () => { root.dataset.theme = dark ? "light" : "dark"; try { localStorage.setItem("ms-theme", root.dataset.theme); } catch {} };
     if (calm || !document.startViewTransition) return set();
     const b = e.currentTarget.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2;
-    document.startViewTransition(set).ready.then(() => root.animate(
+    root.classList.add("wipe");
+    const vt = document.startViewTransition(set);
+    vt.finished.finally(() => root.classList.remove("wipe"));
+    vt.ready.then(() => root.animate(
       { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px at ${x}px ${y}px)`] },
       { duration: 420, easing: "cubic-bezier(.3,0,.2,1)", pseudoElement: "::view-transition-new(root)" })).catch(() => {});
   });
@@ -32,19 +42,44 @@
         if (v >= 0.5) n++;
         c.style.setProperty("--v", v.toFixed(2));
       }
-      says.textContent = step === 0 ? `No drug: all ${wells.length} wells are alive.` : step === max ? `At the top dose, ${n} of ${wells.length} wells are still alive.` : `At dose ${step} of ${max}, ${n} of ${wells.length} wells are still alive.`;
+      says.textContent = `${n} of ${wells.length} wells alive`;
       dose.setAttribute("aria-valuetext", step === 0 ? "no drug" : `dose ${step} of ${max}, ${n} of ${wells.length} wells alive`);
     };
     let timer = 0;
     const stop = () => clearInterval(timer);
     dose.addEventListener("input", () => { stop(); show(+dose.value); });
     dose.addEventListener("pointerdown", stop);
-    if (!calm) { // one run on load, from no drug to the top dose
+    const run = () => { // no drug to top dose
       let s = 0;
       dose.value = 0; show(0);
-      timer = setInterval(() => { s++; dose.value = s; show(s); if (s >= max) stop(); }, 190);
-    }
-    says.setAttribute("aria-live", "off");
+      timer = setInterval(() => { s++; dose.value = s; show(s); if (s >= max) stop(); }, 200);
+    };
+    onView($(".bench"), run, 0.5);
+  }
+
+  // scratch images: 0, 24, 48, 72 h in order, once, then on request
+  const lapse = $(".lapse");
+  if (lapse) {
+    const stacks = $$(".stack", lapse).map(s => $$("img", s)), out = $("output", lapse), again = $(".replay", lapse), hours = [0, 24, 48, 72];
+    let timer = 0;
+    const frame = i => { stacks.forEach(s => s.forEach((img, k) => img.classList.toggle("on", k <= i))); out.textContent = hours[i] + " h"; };
+    const play = () => { clearInterval(timer); let i = 0; frame(0); timer = setInterval(() => { frame(++i); if (i === 3) clearInterval(timer); }, 1100); };
+    again.hidden = false; again.addEventListener("click", play);
+    onView(lapse, play, 0.5);
+  }
+
+  // curves draw and the heat map unrolls as they come into view
+  $$("figure.curve,figure.heat").forEach(f => onView(f, () => f.classList.add("play"), 0.15));
+
+  // paper and table rows below the first screen rise once. They stay visible if this never runs
+  if (!calm && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => {
+      es.filter(e => e.isIntersecting).forEach((e, i) => {
+        io.unobserve(e.target);
+        e.target.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: [0, 50, 90, 120][Math.min(i, 3)], easing: "cubic-bezier(.23,1,.32,1)", fill: "backwards" });
+      });
+    });
+    $$(".paper,.table>div,.jobs>li,.area h3,.area h3+p,main section>h2").forEach(e => { if (e.getBoundingClientRect().top > innerHeight) io.observe(e); });
   }
 
   // questions
@@ -68,7 +103,7 @@
       if (guess !== null) {
         const off = 95 - guess;
         range.value = guess; range.dispatchEvent(new Event("input"));
-        v.textContent = Math.abs(off) <= 5 ? `You said ${guess}%. Right: about 95% was out after one hour.` : `You said ${guess}%. It was about 95%.`;
+        v.textContent = Math.abs(off) <= 5 ? `Correct. Measured: about 95%.` : `Your answer: ${guess}%. Measured: about 95%.`;
       } else $(".guess", q).setAttribute("hidden", "");
       $(".release", q).removeAttribute("aria-hidden");
     } else {
@@ -107,6 +142,6 @@
       $$(".year").forEach(y => { y.hidden = !$(".paper:not([hidden])", y); });
       status.textContent = f === "all" ? `Showing all ${papers.length} papers` : `Showing ${n} of ${papers.length} papers`;
     };
-    filter.addEventListener("change", apply); filter.addEventListener("submit", e => e.preventDefault()); apply();
+    filter.addEventListener("change", () => { apply(); if (!calm) $$(".paper:not([hidden])").slice(0, 8).forEach(p => p.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: "cubic-bezier(.23,1,.32,1)" })); }); filter.addEventListener("submit", e => e.preventDefault()); apply();
   }
 })();
