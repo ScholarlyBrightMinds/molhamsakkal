@@ -1,122 +1,253 @@
 {
-  "_about": "One entry per paper, keyed by DOI in lower case. The weekly job never edits this file. A paper the job finds that is not listed here still appears on the site, without a summary. 'part' comes from the paper's own author-contribution statement; leave it empty when the paper has none you can quote.",
+  "_about": "One entry per paper, keyed by DOI in lower case. The weekly job never edits this file. A paper the job finds that is not listed here still appears on the site, without a summary. 'part' (shown as Contribution) comes from the paper's own author-contribution statement; leave it empty when the paper has none you can quote.",
   "10.1371/journal.pone.0350628": {
     "title": "Mapping metabolic reprogramming in lung and breast cancer through integrative bioinformatics",
     "authors": "Al-Damook N†, Sakkal M†, Khair M, Mousa WK, Ghemrawi R",
-    "venue": "PLOS ONE", "year": 2026, "ref": "21(6), e0350628", "role": "co-first", "topics": ["cancer", "data"], "open": true,
+    "venue": "PLOS ONE",
+    "year": 2026,
+    "ref": "21(6), e0350628",
+    "role": "co-first",
+    "topics": [
+      "cancer",
+      "data"
+    ],
+    "open": true,
     "summary": "Public data on lung and breast cancers show a different metabolic pattern in each group. The G6PD–PGD gene pair sits at the centre of the network they share.",
     "part": "Analysis, investigation, figures, first draft"
   },
   "10.2174/0115680096414298251201033358": {
     "title": "CDK inhibition in lung cancer alters epithelial–mesenchymal transition, autophagy, and metabolism",
     "authors": "Alsayyid A, Ghemrawi R, Sammani N, Ramadan A, Kremesh S, Sakkal M, Aldamook N, Mousa WK, Khair M",
-    "venue": "Current Cancer Drug Targets", "year": 2026, "ref": "online ahead of issue", "role": "co-author", "topics": ["cancer"], "open": false,
+    "venue": "Current Cancer Drug Targets",
+    "year": 2026,
+    "ref": "online ahead of issue",
+    "role": "co-author",
+    "topics": [
+      "cancer"
+    ],
+    "open": false,
     "summary": "Two CDK inhibitors tested in A549 and H292 lung cancer cells. Roscovitine was the more potent one and slowed migration. RO-3306 slowed it in H292 cells only.",
     "part": ""
   },
   "10.1080/15376516.2026.2628929": {
     "title": "Introducing AutoML framework for drug–drug interaction prediction: application of AutoGluon",
     "authors": "Abou Hajal A, Sakkal M",
-    "venue": "Toxicology Mechanisms and Methods", "year": 2026, "ref": "36(4), 494–502", "role": "co-author", "topics": ["data"], "open": false,
+    "venue": "Toxicology Mechanisms and Methods",
+    "year": 2026,
+    "ref": "36(4), 494–502",
+    "role": "co-author",
+    "topics": [
+      "data"
+    ],
+    "open": false,
     "summary": "An automated machine-learning tool trained on 100,000 drug pairs. Simple molecular descriptors beat fingerprints: 84.4% accuracy, AUC 0.916.",
     "part": ""
   },
   "10.1007/s00520-026-10389-4": {
     "title": "Public perceptions of AI-assisted cancer care in Abu Dhabi, UAE: A cross-sectional survey",
     "authors": "Ghemrawi R, Sakkal M, Kayed K, Mousa W, Khair M",
-    "venue": "Supportive Care in Cancer", "year": 2026, "ref": "34(2), 162", "role": "co-author", "topics": ["cancer", "data"], "open": false,
-    "summary": "A survey of 413 adults. Knowing AI well went with accepting it in cancer treatment. Education and personal experience of cancer showed no clear link.",
+    "venue": "Supportive Care in Cancer",
+    "year": 2026,
+    "ref": "34(2), 162",
+    "role": "co-author",
+    "topics": [
+      "cancer",
+      "data"
+    ],
+    "open": false,
+    "summary": "A survey of 413 adults. Familiarity with AI was linked to accepting it in cancer treatment. Education and personal experience of cancer showed no clear link.",
     "part": ""
   },
   "10.1080/17476348.2025.2582244": {
     "title": "Spatially resolved airway niches: mapping epithelial–immune microenvironments in asthma",
     "authors": "Sakkal M, Jarab AS, Al Meslamani AZ",
-    "venue": "Expert Review of Respiratory Medicine", "year": 2026, "ref": "20(3), 307–320", "role": "first", "topics": ["review"], "open": false,
+    "venue": "Expert Review of Respiratory Medicine",
+    "year": 2026,
+    "ref": "20(3), 307–320",
+    "role": "first",
+    "topics": [
+      "review"
+    ],
+    "open": false,
     "summary": "A review of studies, from 2005 to 2025, that map which cells sit next to each other in the asthmatic airway and what that means for treatment.",
     "part": ""
   },
   "10.1016/j.xphs.2025.104147": {
     "title": "Large language models in drug delivery: A review of the current landscape and future perspectives",
     "authors": "Sakkal M, Abou Hajal A",
-    "venue": "Journal of Pharmaceutical Sciences", "year": 2026, "ref": "115(2), 104147", "role": "first", "topics": ["delivery", "data", "review"], "open": false,
-    "summary": "Where language models already help people who design medicines, and where they fail: invented answers, and few models built for the field.",
+    "venue": "Journal of Pharmaceutical Sciences",
+    "year": 2026,
+    "ref": "115(2), 104147",
+    "role": "first",
+    "topics": [
+      "delivery",
+      "data",
+      "review"
+    ],
+    "open": false,
+    "summary": "A review of how large language models are used in drug delivery research, and of their limits, such as incorrect output and the lack of models trained for the field.",
     "part": ""
   },
   "10.1007/s44446-025-00046-y": {
     "title": "Inhalable nanoparticle-based drug delivery system for non-small cell lung cancer therapy: promises and challenges",
     "authors": "Sakkal M, Abdelmoteleb RWA, Al Ali A, Bin Jardan YA, Löbenberg R, Sarfraz M",
-    "venue": "Saudi Pharmaceutical Journal", "year": 2025, "ref": "33, 50", "role": "first", "topics": ["cancer", "delivery", "review"], "open": true,
-    "summary": "A review of cancer drugs carried into the lung on nanoparticles that the patient breathes in: the carriers, the inhalers and what still stands in the way.",
+    "venue": "Saudi Pharmaceutical Journal",
+    "year": 2025,
+    "ref": "33, 50",
+    "role": "first",
+    "topics": [
+      "cancer",
+      "delivery",
+      "review"
+    ],
+    "open": true,
+    "summary": "A review of inhalable nanoparticles that carry cancer drugs to the lung, the devices used and the obstacles that remain.",
     "part": "Concept, method, figures, drafting"
   },
   "10.1016/j.compbiomed.2025.110156": {
     "title": "Machine learning predictions of tumor progression: How reliable are we?",
     "authors": "Sakkal M, Abou Hajal A",
-    "venue": "Computers in Biology and Medicine", "year": 2025, "ref": "191, 110156", "role": "first", "topics": ["cancer", "data", "review"], "open": false,
-    "summary": "A review of 87 papers that use machine learning to follow tumour progression, and the reliability problems that keep these models out of the clinic.",
+    "venue": "Computers in Biology and Medicine",
+    "year": 2025,
+    "ref": "191, 110156",
+    "role": "first",
+    "topics": [
+      "cancer",
+      "data",
+      "review"
+    ],
+    "open": false,
+    "summary": "A review of 87 papers that use machine learning to predict tumour progression, and of the reliability problems that limit clinical use.",
     "part": ""
   },
   "10.69709/cellengc.2025.115467": {
     "title": "Synergistic modulation of ER stress and insulin potentiation therapy for enhanced cancer treatment",
     "authors": "Al-Damook N, Sakkal M, Kremesh S, Mousa WK, Khair M, Khoder G, Ghemrawi R",
-    "venue": "Cell Therapy & Engineering Connect", "year": 2025, "ref": "1, 2025.0004", "role": "co-author", "topics": ["cancer", "review"], "open": true,
-    "summary": "A review of two ideas used together: insulin to help chemotherapy enter cancer cells, and drugs that overload the cells' protein-folding machinery.",
+    "venue": "Cell Therapy & Engineering Connect",
+    "year": 2025,
+    "ref": "1, 2025.0004",
+    "role": "co-author",
+    "topics": [
+      "cancer",
+      "review"
+    ],
+    "open": true,
+    "summary": "A review of combining insulin potentiation therapy, which uses insulin to help chemotherapy enter cancer cells, with drugs that act on ER stress.",
     "part": ""
   },
   "10.3390/ijms262211029": {
     "title": "Targeting cancer through thymoquinone: From molecular mechanisms to clinical prospects",
     "authors": "Al-Damook N, Sakkal M, Khair M, Mousa WK, Khoder G, Ghemrawi R",
-    "venue": "International Journal of Molecular Sciences", "year": 2025, "ref": "26(22), 11029", "role": "co-author", "topics": ["cancer", "review"], "open": true,
-    "summary": "A review of thymoquinone, a compound from black seed: how it acts on cancer cells, how it may help against drug resistance, and the human studies that are still missing.",
+    "venue": "International Journal of Molecular Sciences",
+    "year": 2025,
+    "ref": "26(22), 11029",
+    "role": "co-author",
+    "topics": [
+      "cancer",
+      "review"
+    ],
+    "open": true,
+    "summary": "A review of thymoquinone, a compound from black seed. It covers its effects on cancer cells, its role in drug resistance and the lack of human studies.",
     "part": "Writing and figures"
   },
   "10.3390/molecules30214181": {
     "title": "The discovery of small ERK5 inhibitors via structure-based virtual screening, biological evaluation and MD simulations",
     "authors": "Atatreh N, Mahgoub RE, Ghemrawi R, Sakkal M, Sammani N, Khair M, Ghattas MA",
-    "venue": "Molecules", "year": 2025, "ref": "30(21), 4181", "role": "co-author", "topics": ["cancer"], "open": true,
-    "summary": "From 1.6 million compounds screened by computer to 40 tested on lung cancer cells, and three that reached half effect at 10 to 25 µM.",
+    "venue": "Molecules",
+    "year": 2025,
+    "ref": "30(21), 4181",
+    "role": "co-author",
+    "topics": [
+      "cancer"
+    ],
+    "open": true,
+    "summary": "1.6 million compounds were screened by computer and 40 were tested on lung cancer cells. Three had IC50 values between 10 and 25 µM.",
     "part": "Method, software, investigation, data curation, figures, editing"
   },
   "10.3390/ph17030271": {
     "title": "Effect of hydration forms and polymer grades on theophylline controlled-release tablet: An assessment and evaluation",
     "authors": "Sakkal M, Arafat M, Yuvaraju P, Beiram R, Ali L, Altarawneh M, Hajamohideen AR, AbuRuz S",
-    "venue": "Pharmaceuticals", "year": 2024, "ref": "17(3), 271", "role": "first", "topics": ["delivery"], "open": true,
-    "summary": "In water, a generic slow-release theophylline tablet released its drug within 2 hours. The branded tablet took 12.",
+    "venue": "Pharmaceuticals",
+    "year": 2024,
+    "ref": "17(3), 271",
+    "role": "first",
+    "topics": [
+      "delivery"
+    ],
+    "open": true,
+    "summary": "In water, a generic slow-release theophylline tablet released its drug within 2 hours. The branded tablet released it over 12 hours.",
     "part": "Concept, method, first draft"
   },
   "10.3390/ph17030315": {
     "title": "Nanomedicines: Emerging platforms in smart chemotherapy treatment—A recent review",
     "authors": "Arafat M, Sakkal M, Beiram R, AbuRuz S",
-    "venue": "Pharmaceuticals", "year": 2024, "ref": "17(3), 315", "role": "co-author", "topics": ["cancer", "delivery", "review"], "open": true,
-    "summary": "A review of nanocarriers that take chemotherapy to the tumour and release it there, and of what makes them hard to manufacture.",
+    "venue": "Pharmaceuticals",
+    "year": 2024,
+    "ref": "17(3), 315",
+    "role": "co-author",
+    "topics": [
+      "cancer",
+      "delivery",
+      "review"
+    ],
+    "open": true,
+    "summary": "A review of nanocarriers that take chemotherapy to the tumour and release it there, and of the difficulties in manufacturing them.",
     "part": "Concept, first draft"
   },
   "10.3390/polym16050643": {
     "title": "Preparation and characterization of theophylline controlled release matrix system incorporating poloxamer 407, stearyl alcohol, and hydroxypropyl methylcellulose: A novel formulation and development study",
     "authors": "Sakkal M, Arafat M, Yuvaraju P, Beiram R, AbuRuz S",
-    "venue": "Polymers", "year": 2024, "ref": "16(5), 643", "role": "first", "topics": ["delivery"], "open": true,
+    "venue": "Polymers",
+    "year": 2024,
+    "ref": "16(5), 643",
+    "role": "first",
+    "topics": [
+      "delivery"
+    ],
+    "open": true,
     "summary": "A new 12-hour capsule for theophylline. One formulation closely matched the release of an FDA-approved product at every pH tested.",
     "part": "Concept, method, validation, first draft"
   },
   "10.3390/ph16040539": {
     "title": "Effect of excipients on the quality of drug formulation and immediate release of generic metformin HCl tablets",
     "authors": "Arafat M, Sakkal M, Yuvaraju P, Esmaeil A, Poulose V, AbuRuz S",
-    "venue": "Pharmaceuticals", "year": 2023, "ref": "16(4), 539", "role": "co-author", "topics": ["delivery"], "open": true,
+    "venue": "Pharmaceuticals",
+    "year": 2023,
+    "ref": "16(4), 539",
+    "role": "co-author",
+    "topics": [
+      "delivery"
+    ],
+    "open": true,
     "summary": "A generic metformin tablet took longer to break apart and released its drug more slowly than the branded one. The inactive ingredients are the likely reason.",
     "part": "First draft"
   },
   "10.12688/f1000research.140607.1": {
     "title": "Enteric-coating film effect on the delayed drug release of pantoprazole gastro-resistant generic tablets",
     "authors": "Arafat M, Sakkal M, Bostanudin MF, Alhanbali OA, Yuvaraju P, Beiram R, Sadek B, Akour A, AbuRuz S",
-    "venue": "F1000Research", "year": 2023, "ref": "12, 1325", "role": "co-author", "topics": ["delivery"], "open": true,
+    "venue": "F1000Research",
+    "year": 2023,
+    "ref": "12, 1325",
+    "role": "co-author",
+    "topics": [
+      "delivery"
+    ],
+    "open": true,
     "summary": "A comparison of a recalled generic pantoprazole tablet with the branded one. In acid, the generic released its drug differently after 2 hours.",
     "part": "Investigation, validation, first draft, editing"
   },
   "10.1080/0972060x.2022.2072177": {
     "title": "Chemical composition of the volatile oil from aerial parts of Rosmarinus officinalis L. growing in UAE",
     "authors": "Hudaib MM, Abu Hajal AF, Sakkal MM",
-    "venue": "Journal of Essential Oil Bearing Plants", "year": 2022, "ref": "25(2), 282–289", "role": "co-author", "topics": ["chemistry"], "open": false,
-    "summary": "What the oil of rosemary grown in the UAE is made of.",
+    "venue": "Journal of Essential Oil Bearing Plants",
+    "year": 2022,
+    "ref": "25(2), 282–289",
+    "role": "co-author",
+    "topics": [
+      "chemistry"
+    ],
+    "open": false,
+    "summary": "The chemical composition of oil from rosemary grown in the UAE.",
     "part": ""
   }
 }

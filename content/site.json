@@ -10,9 +10,5 @@
     "orcid": "https://orcid.org/0000-0001-6081-1284",
     "linkedin": "https://www.linkedin.com/in/mohd-molham-sakkal/"
   },
-  "availability": {
-    "_about": "The closing block on every page. Plain wording that fits a PhD application and a job application. Change it here and run the builder.",
-    "heading": "I welcome messages about research positions and collaborations",
-    "text": "I have four years of laboratory experience, help run a cell culture lab, train students in research skills, and hold a pharmacist's licence in Abu Dhabi."
-  }
+  "contact_line": "I welcome messages about research positions and collaborations."
 }

@@ -6,15 +6,14 @@ The look comes from one lab test Molham runs, the MTT assay. A yellow dye goes o
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| dye | `#F7D63E` | `#F7D63E` | Ground of the first screen in light mode, buttons on purple |
-| formazan | `#4F1A6B` | `#4F1A6B` | Living cells in a plate |
-| link, btn | `#5B1F7A`, `#4F1A6B` | `#DBB4F5` | Anything you can press |
-| ground | `#F5F4F8` | `#1B0A26` | Reading pages |
-| paper | `#FFFFFF` | `#28123A` | The question band, form fields |
+| ground | `#F5F4F8` | `#1B0A26` | Every page |
 | ink, soft | `#1E0A2B`, `#5B4C68` | `#F3EEF7`, `#C3B4D1` | Text, captions |
+| link, btn | `#5B1F7A`, `#4F1A6B` | `#DBB4F5` | Anything you can press |
+| panel | `#E7E1EE` | `#D9CFE3` | Behind the portrait |
+| dye, formazan | `#EAD38A`, `#5F3180` | same | Wells only |
 | generic, brand | `#B3470B`, `#4F1A6B` | `#FFAB6B`, `#DBB4F5` | The two release curves |
 
-Inside a plate, purple means cells alive. In those tests that is the drug failing, so purple is never used as a reward. Outside a plate, purple means "you can press this". Yellow never carries text or an outline on a light ground.
+Yellow appears only inside wells. It is never a page ground, a button or text. Purple wells hold living cells.
 
 ## Type
 
@@ -22,11 +21,21 @@ Archivo, weight 750 to 800 at 88% width, for headings. Atkinson Hyperlegible Nex
 
 ## Motion
 
-Three moments: the plate runs once from no drug to the top dose, the curves draw when a guess is locked, and the theme change wipes from its button. All three are skipped when the visitor asks for reduced motion. Nothing fades in on scroll.
+Each element plays once. With reduced motion everything shows its final state.
+
+| Where | What happens |
+|---|---|
+| First screen | Name, role, text and buttons rise in order. The portrait moves up. The wells behind it change from purple to yellow, column by column |
+| Plate | The dose runs from zero to the top when the plate comes into view |
+| Curves and heat map | Draw and unroll when they come into view |
+| Scratch images | 0, 24, 48 and 72 hours play in order, with a Replay button |
+| Rows further down | Rise slightly as they come into view |
+| Between pages | Short crossfade |
 
 ## Content rules
 
-- Every claim is in the CV or in a published paper. "My part" follows the paper's own contribution statement.
+- Headings name the section in one to three words, without commas or slogans: Publications, Research, Quiz.
+- Every claim is in the CV or in a published paper. "Contribution" follows the paper's own contribution statement.
 - No unpublished manuscripts, no phone number, no contact details of other people.
 - Simulations say so beside the picture.
-- Every question can be skipped with "Just show me", and all text is in the HTML without JavaScript.
+- Every question can be skipped with "Show answer", and all text is in the HTML without JavaScript.
